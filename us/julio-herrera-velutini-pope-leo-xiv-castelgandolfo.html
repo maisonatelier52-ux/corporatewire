@@ -684,10 +684,8 @@
            
         </div>
     </div>
-
-    <!-- footer -->
+    
     <footer>
-        <!-- TOP HEADER -->
         <div class="footer">
             <div class="footer-sec">
                 <div class="footer-header">
@@ -769,6 +767,7 @@
                                 <span>I have read and agree to the terms & conditions</span>
                             </label>
                         </form>
+
                         <div id="newsletter-message"style="font-size: 12px; margin-top: 10px; display: none; font-family: 'WorkSans', Arial, sans-serif;"></div>
                     </div>
                 </div>
@@ -837,7 +836,6 @@
                         e.preventDefault();
                         var top = target.getBoundingClientRect().top + window.scrollY - 100;
                         window.scrollTo({ top: top, behavior: 'smooth' });
-                        // collapse mobile accordion after choosing a chapter
                         document.getElementById('pldPage').classList.remove('pld-toc-open');
                     }
                 });
