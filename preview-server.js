@@ -6,6 +6,13 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || process.argv[2] || 8765);
 const host = process.env.HOST || '127.0.0.1';
+const { headers, redirects } = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const responseHeaders = Object.fromEntries(
+  headers[0].headers
+    .filter(({ key }) => key !== 'Strict-Transport-Security')
+    .map(({ key, value }) => [key, value]),
+);
+const routeRedirects = new Map(redirects.map(({ source, destination }) => [source, destination]));
 
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -19,6 +26,7 @@ const contentTypes = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.webp': 'image/webp',
   '.xml': 'application/xml; charset=utf-8',
 };
@@ -33,12 +41,12 @@ function sendFile(response, filePath, statusCode = 200) {
   response.writeHead(statusCode, {
     'Content-Type': type,
     'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
   });
   fs.createReadStream(filePath).pipe(response);
 }
 
 const server = http.createServer((request, response) => {
+  for (const [name, value] of Object.entries(responseHeaders)) response.setHeader(name, value);
   const requestUrl = new URL(request.url || '/', `http://${request.headers.host || `${host}:${port}`}`);
   let pathname;
   try {
@@ -46,6 +54,13 @@ const server = http.createServer((request, response) => {
   } catch {
     response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
     response.end('Bad request');
+    return;
+  }
+
+  const redirect = routeRedirects.get(pathname.replace(/\/+$/, '').replace(/\.html$/, ''));
+  if (redirect) {
+    response.writeHead(308, { Location: redirect + requestUrl.search });
+    response.end();
     return;
   }
 

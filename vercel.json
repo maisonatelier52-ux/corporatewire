@@ -1,5 +1,108 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/finance",
+      "destination": "/markets-and-finance",
+      "permanent": true
+    },
+    {
+      "source": "/markets",
+      "destination": "/markets-and-finance",
+      "permanent": true
+    },
+    {
+      "source": "/finance/10-year-treasury-yield-tops-5-percent-fed-hike-bets",
+      "destination": "/markets-and-finance/10-year-treasury-yield-tops-5-percent-fed-hike-bets",
+      "permanent": true
+    },
+    {
+      "source": "/finance/banco-caracas-112-year-history",
+      "destination": "/markets-and-finance/banco-caracas-112-year-history",
+      "permanent": true
+    },
+    {
+      "source": "/finance/global-shares-lower-brent-crude-surpasses-100-barrel",
+      "destination": "/markets-and-finance/global-shares-lower-brent-crude-surpasses-100-barrel",
+      "permanent": true
+    },
+    {
+      "source": "/finance/lord-stanley-fink-career-britannia-global-markets-chairman",
+      "destination": "/markets-and-finance/lord-stanley-fink-career-britannia-global-markets-chairman",
+      "permanent": true
+    },
+    {
+      "source": "/finance/mortgage-rates-ease-7-21-percent-black-friday-online-spending-forecast-bitcoin-etfs-record-outflow",
+      "destination": "/markets-and-finance/mortgage-rates-ease-7-21-percent-black-friday-online-spending-forecast-bitcoin-etfs-record-outflow",
+      "permanent": true
+    },
+    {
+      "source": "/finance/stocks-rebound-ai-earnings-fed-hike-bets-near-5-percent-yields",
+      "destination": "/markets-and-finance/stocks-rebound-ai-earnings-fed-hike-bets-near-5-percent-yields",
+      "permanent": true
+    },
+    {
+      "source": "/markets/dow-holds-above-50000-stocks-recover-ai-selloff-pce-3-8-percent-gold-slides-oil-jumps-thanksgiving",
+      "destination": "/markets-and-finance/dow-holds-above-50000-stocks-recover-ai-selloff-pce-3-8-percent-gold-slides-oil-jumps-thanksgiving",
+      "permanent": true
+    },
+    {
+      "source": "/markets/stock-futures-slide-openai-revenue-report-jobs-data",
+      "destination": "/markets-and-finance/stock-futures-slide-openai-revenue-report-jobs-data",
+      "permanent": true
+    },
+    {
+      "source": "/markets/treasury-yields-top-5-percent-stocks-gold-bitcoin-fall-together-oil-hormuz-dollar",
+      "destination": "/markets-and-finance/treasury-yields-top-5-percent-stocks-gold-bitcoin-fall-together-oil-hormuz-dollar",
+      "permanent": true
+    },
+    {
+      "source": "/markets/wall-street-rebounds-ai-stocks-nasdaq-1-3-percent",
+      "destination": "/markets-and-finance/wall-street-rebounds-ai-stocks-nasdaq-1-3-percent",
+      "permanent": true
+    },
+    {
+      "source": "/finance/lord-stanley-fink-detail.css",
+      "destination": "/markets-and-finance/lord-stanley-fink-detail.css",
+      "permanent": true
+    },
+    {
+      "source": "/authors/nicole-patterson",
+      "destination": "/author/nicole-patterson",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
+      ]
+    }
+  ]
 }
