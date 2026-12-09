@@ -2846,3 +2846,50 @@ text-decoration: underline;
 .article-update {
   margin-top: 1rem;
 }
+
+
+/* Sourcing labels and document timelines */
+.article-context-label {
+  margin: 0.25rem 0 0.45rem;
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pld-masthead .article-context-label {
+  margin-bottom: 0.75rem;
+}
+
+.article-context-label a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.article-context-label--sponsored strong {
+  display: inline-block;
+  padding: 0.15em 0.45em;
+  border-radius: 0.2em;
+  background: #ffe6a0;
+  color: #261800;
+}
+
+.pld-body .source-timeline {
+  padding-left: 1.4rem;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.pld-body .source-timeline li + li {
+  margin-top: 0.75rem;
+}
+
+.byline-prefix {
+  font-size: 0.88em;
+  font-weight: 400;
+  margin-inline-end: 0.25em;
+}
+
+.author:has(.byline-prefix) {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}

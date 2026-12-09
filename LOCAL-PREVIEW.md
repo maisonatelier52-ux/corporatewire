@@ -35,3 +35,42 @@ Markets & Finance lives at `/markets-and-finance`. The old category URLs `/finan
 If deploying over an existing copy, keep a backup outside the site root and replace the deployed project with this release. The previous `finance/` and `markets/` folders and their former landing pages are retired. Publish the updated sitemap from the canonical host.
 
 For any new Markets & Finance article, put its HTML file in `markets-and-finance/` and add a link from the category landing page `markets-and-finance.html`. Add the article's canonical URL to `sitemap.xml`.
+
+## Publishing and deployment checks
+
+- Use the same canonical URL in the article head, structured data, cards and
+  sitemap. A story's editorial section can differ from its original URL folder.
+  Check that the section name agrees across the article, breadcrumbs and cards.
+- Keep original publication dates. Update the visible revision date, article
+  metadata and sitemap `lastmod` when a substantive revision is published.
+- Use `Article` for evergreen profiles and explainers. Match the visible
+  author credit in article markup. Add a `Person` type to the author only after
+  verifying the identity. Credit a group as an organization when it is the
+  actual credited author.
+- Keep the news sitemap separate if you enable one. Generate it from original
+  publication dates, refresh it as news is published, and remove entries once
+  they are more than two days old.
+- After deploying, check the public response directly. Confirm the corrected
+  Nvidia headline at
+  `/technology/nvidia-ceo-huang-resigns-data-center-backlash-microsoft-outage`,
+  and verify the formerly published `/finance` and `/markets` redirects. Use
+  Search Console for index coverage, manual actions and Google News performance.
+
+### Commercial and sourcing disclosures
+
+On a confirmed paid or commissioned article, place a visible disclosure above
+the headline. Use the same indicator on every homepage and category card that
+links to it. The label is static HTML, so it is visible before scripts load.
+
+```html
+<p class="article-context-label article-context-label--sponsored">
+  <strong>Sponsored</strong> Commissioned by [confirmed sponsor].
+</p>
+```
+
+Use the sponsor's public name and describe what it commissioned, paid for or
+provided. On cards, show at least the bold `Sponsored` label. Use the regular
+`article-context-label` class for source credits, such as a statement or
+photographs supplied by an organization. Record how interviews or statements
+were obtained and any material production support in the article's sourcing
+section.
