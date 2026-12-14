@@ -58,19 +58,63 @@ document.addEventListener('DOMContentLoaded', function () {
     updateProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress);
+  }
 
-    const copyButton = document.querySelector('[data-copy-article]');
-    if (copyButton) {
-      copyButton.addEventListener('click', async function () {
-        try {
-          await navigator.clipboard.writeText(window.location.href);
-          copyButton.textContent = 'Link copied';
-          setTimeout(function () { copyButton.textContent = 'Copy link'; }, 1800);
-        } catch (error) {
-          copyButton.textContent = 'Copy unavailable';
-        }
-      });
+  // Rebuild share links from the article metadata when a page is reused as a template.
+  const canonical = document.head.querySelector('link[rel="canonical"]');
+  const shareButtons = document.querySelectorAll('[data-share-article]');
+  if (canonical && shareButtons.length) {
+    const url = canonical.href;
+    const headline = document.querySelector('h1');
+    const title = headline?.textContent.replace(/\s+/g, ' ').trim() || document.title;
+    const shareUrls = {
+      facebook: 'https://www.facebook.com/sharer/sharer.php?' + new URLSearchParams({ u: url }),
+      x: 'https://twitter.com/intent/tweet?' + new URLSearchParams({ url, text: title }),
+      whatsapp: 'https://api.whatsapp.com/send?' + new URLSearchParams({ text: `${title} ${url}` }),
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?' + new URLSearchParams({ url }),
+    };
+
+    document.querySelectorAll('a[data-share-platform]').forEach(function (link) {
+      const shareUrl = shareUrls[link.dataset.sharePlatform];
+      if (shareUrl) link.href = shareUrl;
+    });
+
+    const feedback = document.createElement('p');
+    feedback.className = 'article-share-feedback';
+    feedback.setAttribute('role', 'status');
+    document.body.append(feedback);
+    let feedbackTimer;
+
+    async function copyArticleLink() {
+      try {
+        await navigator.clipboard.writeText(url);
+        clearTimeout(feedbackTimer);
+        feedback.textContent = 'Article link copied';
+        feedbackTimer = setTimeout(function () { feedback.textContent = ''; }, 3000);
+      } catch {
+        window.prompt('Copy this article link', url);
+      }
     }
+
+    shareButtons.forEach(function (button) {
+      button.addEventListener('click', async function () {
+        if (typeof navigator.share === 'function') {
+          try {
+            await navigator.share({ title, url });
+            return;
+          } catch (error) {
+            if (error.name === 'AbortError') return;
+          }
+        }
+        await copyArticleLink();
+      });
+      button.hidden = false;
+    });
+
+    document.querySelectorAll('[data-copy-article]').forEach(function (button) {
+      button.addEventListener('click', copyArticleLink);
+      button.hidden = false;
+    });
   }
 
   // Improve image performance and fill empty alternative text from nearby cards.

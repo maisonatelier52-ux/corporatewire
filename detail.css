@@ -690,8 +690,10 @@
 
 .share-article {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 
   padding: 14px 0px;
   border-top: 1px dotted #ddd;
@@ -706,6 +708,61 @@
   gap: 8px;
   font-weight: 600;
   font-size: 16px;
+}
+
+.article-share-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 40px;
+  min-height: 38px;
+  padding: 5px 9px;
+  border: 1px solid #dce3ea;
+  border-radius: 4px;
+  background: #fff;
+  color: #10233f;
+  font: 700 13px/1.3 "WorkSans", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.social-col .article-share-trigger {
+  flex-direction: column;
+  gap: 4px;
+}
+
+.article-share-trigger[hidden],
+[data-copy-article][hidden] {
+  display: none;
+}
+
+.article-share-trigger:hover {
+  background: #f4f7fa;
+}
+
+.article-share-trigger:focus-visible,
+[data-share-platform]:focus-visible {
+  outline: 2px solid #10233f;
+  outline-offset: 3px;
+}
+
+.article-share-feedback {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 2000;
+  transform: translateX(-50%);
+  margin: 0;
+  pointer-events: none;
+}
+
+.article-share-feedback:not(:empty) {
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #10233f;
+  color: #fff;
+  font: 600 14px/1.4 "WorkSans", Arial, sans-serif;
+  white-space: nowrap;
 }
 
 .share-icon {
