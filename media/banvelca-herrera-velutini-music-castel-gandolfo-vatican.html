@@ -150,6 +150,7 @@
         .pld-body .pld-pullquote { margin: 1.8rem 0; padding: 0.4rem 0 0.4rem 1.4rem; border-left: 4px solid var(--pld-accent); }
         .pld-body .pld-pullquote p { font-family: var(--pld-serif); font-size: 1.3rem; line-height: 1.5; font-style: italic; color: var(--pld-ink); margin: 0 0 0.5rem; }
         .pld-body .pld-pullquote cite { font-family: var(--pld-sans); font-size: 0.82rem; font-style: normal; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pld-accent); }
+
         .pld-body .pld-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.6rem 0; }
         .pld-body .pld-compare-card { border: 1px solid var(--pld-line); border-top: 3px solid var(--pld-gold); padding: 1rem 1.1rem; }
         .pld-body .pld-compare-card:nth-child(2) { border-top-color: var(--pld-accent); }
@@ -157,6 +158,17 @@
         .pld-body .pld-compare-card p { font-family: var(--pld-serif); font-size: 0.98rem; line-height: 1.55; margin: 0 0 0.45rem; color: var(--pld-ink); }
         .pld-body .pld-compare-card p:last-child { margin-bottom: 0; }
         @media (max-width: 640px) { .pld-body .pld-compare { grid-template-columns: 1fr; } }
+
+        /* Inline links in article text: thin black underline */
+        .pld-body p a {
+            color: var(--pld-ink);
+            text-decoration: underline;
+            text-decoration-color: var(--pld-ink);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: color 0.15s ease, text-decoration-color 0.15s ease;
+        }
+        .pld-body p a:hover { color: var(--pld-accent); text-decoration-color: var(--pld-accent); }
 
         /* Source documents and reporting card */
         #source-desk { padding: 22px 24px 14px; border-top: 3px solid var(--pld-gold); background: var(--pld-cream); }
@@ -297,8 +309,8 @@
                     <p class="pld-lede" id="chapter-1">In July, under an old holm oak in the gardens of Castel Gandolfo, 164 young singers joined Andrea Bocelli for an evening of music and prayer. In December, inside the Vatican&rsquo;s Paul VI Audience Hall, 3,000 people invited through charitable organisations took their seats for a concert headlined by Jennifer Hudson.</p>
 
                     <figure class="pld-figure pld-figure--wide">
-                        <div class="pld-img-placeholder" style="--ar: 3/2;"><span class="pld-ph-label">Hero image: Herrera Velutini family at the Vatican audience<br>images/news/banvelca-herrera-velutini-family-vatican-audience.webp</span><img src="../images/news/banvelca-herrera-velutini-family-vatican-audience.webp" alt="Pope Leo XIV walks past guests standing beside red chairs in a hall with painted walls and a patterned stone floor." decoding="async" style="position:absolute;inset:0;" /></div>
-                        <figcaption>Pope Leo XIV walks past guests standing beside red chairs in a hall with painted walls and a patterned stone floor.</figcaption>
+                        <div class="pld-img-placeholder" style="--ar: 3/2;"><span class="pld-ph-label">Hero image: Herrera Velutini family at the Vatican audience<br>images/news/banvelca-herrera-velutini-family-vatican-audience.webp</span><img src="../images/news/banvelca-herrera-velutini-family-vatican-audience.webp" alt="Pope Leo XIV walks past guests standing beside red chairs in a hall with painted walls and a patterned stone floor" decoding="async" style="position:absolute;inset:0;" /></div>
+                        <figcaption>Members of the Herrera Velutini family attend the Vatican audience before the Concert with the Poor. Courtesy of Vatican Media.</figcaption>
                     </figure>
 
                     <p>The Herrera Velutini family supported both events. After the December concert, Isabela Herrera Velutini de Carmona described the goal behind that support.</p>
@@ -537,7 +549,7 @@
         </div>
         <div class="footer-bottom">&copy; Copyright 2026 CORPORATEWIRE. All Rights Reserved.</div>
     </footer>
-    
+  
     <script src="/article-toc.js" defer></script>
 </body>
 </html>
