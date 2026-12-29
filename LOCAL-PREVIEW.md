@@ -43,6 +43,12 @@ For any new Markets & Finance article, put its HTML file in `markets-and-finance
   Check that the section name agrees across the article, breadcrumbs and cards.
 - Keep original publication dates. Update the visible revision date, article
   metadata and sitemap `lastmod` when a substantive revision is published.
+- Review the rendered article after reusing a template. Check the summary,
+  section headings, source notes, and share text for content from the old page.
+- Link specific claims to the release, filing, vote or other record that
+  supports them. For developing stories, check the main record for the latest
+  action and add a dated update when the outcome changes. Explain what the
+  record establishes and what action or decision readers can track next.
 - Use `Article` for evergreen profiles and explainers. Match the visible
   author credit in article markup. Add a `Person` type to the author only after
   verifying the identity. Credit a group as an organization when it is the
