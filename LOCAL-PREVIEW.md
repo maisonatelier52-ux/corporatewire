@@ -49,6 +49,8 @@ For any new Markets & Finance article, put its HTML file in `markets-and-finance
   supports them. For developing stories, check the main record for the latest
   action and add a dated update when the outcome changes. Explain what the
   record establishes and what action or decision readers can track next.
+  In roundups, use the underlying records to explain how the developments
+  compare, such as which deals closed and which still need approval.
 - Use `Article` for evergreen profiles and explainers. Match the visible
   author credit in article markup. Add a `Person` type to the author only after
   verifying the identity. Credit a group as an organization when it is the
